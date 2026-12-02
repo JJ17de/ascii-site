@@ -41,10 +41,10 @@ def check_page(path, allowed_urls, problems):
         page = f.read()
     rel = os.path.relpath(path, ROOT)
     scripts = re.findall(
-        r"<script\b([^>]*)>(.*?)</script>", page, flags=re.DOTALL | re.IGNORECASE
+        r"<script\b([^>]*)>(.*?)</script\b[^>]*>", page, flags=re.DOTALL | re.IGNORECASE
     )
     styles = re.findall(
-        r"<style\b[^>]*>(.*?)</style>", page, flags=re.DOTALL | re.IGNORECASE
+        r"<style\b[^>]*>(.*?)</style\b[^>]*>", page, flags=re.DOTALL | re.IGNORECASE
     )
     if len(scripts) != 1:
         problems.append(f"{rel}: expected exactly one <script>, found {len(scripts)}")
@@ -63,13 +63,17 @@ def check_page(path, allowed_urls, problems):
         problems.append(f"{rel}: CSS import, font or url()")
     if re.search(
         r"\son[a-z]+\s*=",
-        re.sub(r"<script\b.*?</script>", "", page, flags=re.DOTALL | re.IGNORECASE),
+        re.sub(
+            r"<script\b.*?</script\b[^>]*>", "", page, flags=re.DOTALL | re.IGNORECASE
+        ),
         re.IGNORECASE,
     ):
         problems.append(f"{rel}: inline event handler attribute (breaks the CSP)")
     if re.search(
         r"\sstyle\s*=",
-        re.sub(r"<script\b.*?</script>", "", page, flags=re.DOTALL | re.IGNORECASE),
+        re.sub(
+            r"<script\b.*?</script\b[^>]*>", "", page, flags=re.DOTALL | re.IGNORECASE
+        ),
         re.IGNORECASE,
     ):
         problems.append(f"{rel}: inline style attribute (breaks the CSP)")
