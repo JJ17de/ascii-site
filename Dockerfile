@@ -47,7 +47,7 @@ RUN CGO_ENABLED=0 go build -trimpath -mod=readonly \
 # 4. Runtime image.
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=server /out/site-server /site-server
-USER nonroot:nonroot
+USER 65532:65532
 ENV PORT=8080
 EXPOSE 8080
 ENTRYPOINT ["/site-server"]
