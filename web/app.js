@@ -400,19 +400,180 @@ const STYLE = [
 
 /* Original scene art for each school (not the schools' logos). Each
    character's colour comes from the matching letter in "keys". */
-const EMBLEMS = {"mountains": {"rows": ["                  /\\        ", "   \\ | /     /\\  /^^\\       ", "  -- O --   /^^\\/    \\  /\\  ", "   / | \\   /    \\     \\/^^\\ ", "  ________/______\\_____\\___\\", "            olympic city usa"], "keys": ["                  ww        ", "   s s s     ww  wwww       ", "  ss s ss   wwwwm    m  ww  ", "   s s s   m    m     mwwww ", "  gggggggggggggggggggggggggg", "            KKKKKKK KKKK KKK"]}, "island": {"rows": ["   .-~~~~-.     __ \\ | / __", " .' .-~~-. '.     \\_\\|/_/  ", "/ .' .--. '. \\      /|\\    ", "  | |    | |         |     ", "~~~~~~~~~~~~~~~~~~~~~|~~~~~", "          the rainbow state"], "keys": ["   rrrrrrrr     FF f f f FF", " rr oooooo rr     fffFfff  ", "r oo yyyy oo r      FtF    ", "  o y    y o         t     ", "bbbbBBBBbbbbBBBBbbbbbtbbbbb", "          KKK KKKKKKK KKKKK"]}, "redrocks": {"rows": ["        /\\          ", "    /\\ /  \\   /\\    ", "   /  \\    \\ /  \\/\\ ", "  /    \\    /    \\ \\", " /______\\__/______\\_", "  garden of the gods"], "keys": ["        ww          ", "    rr mmmm   rr    ", "   rrrr    m rrrrrr ", "  rrrrrr    rrrrrrrr", "grrrrrrrrggrrrrrrrrg", "  KKKKKK KK KKK KKKK"]}, "pikespeak": {"rows": ["         /\\         ", "        /ww\\        ", "     /\\/wwww\\  /\\   ", "    /  \\  ww \\/  \\  ", " __/    \\     \\   \\_", "   pikes peak 14,115"], "keys": ["         ww         ", "        wwww        ", "     mmwwwwww  mm   ", "    mmmm  ww mmmmm  ", " ggmmmmmm     mmmmgg", "   KKKKK KKKK KKKKKK"]}, "vegas": {"rows": ["  .-*-*-*-*-*-*-. ", " *   welcome to  *", " *   LAS VEGAS   *", "  '-*-*-*-*-*-*-' ", "        ||        "], "keys": ["  yyAyAyAyAyAyAyy ", " A   ccccccc cc  A", " A   ppp ppppp   A", "  yyAyAyAyAyAyAyy ", "        kk        "]}, "denver": {"rows": ["  /\\    /\\     |    ", " /  \\  /  \\/\\ _|_   ", "/    \\/   _  \\| | _ ", "    _|_  | |  | || |", " __|:::|_|:|__|_||_|", "      mile high city"], "keys": ["  ww    ww     K    ", " mmmm  mmmmmm KKK   ", "mmmmmmm   k  mkKk k ", "    kKk  kKk  kKkkKk", " kkkKKKkkkKkkkkkkkkk", "      KKKK KKKK KKKK"]}, "beach": {"rows": ["  __\\ | /__     \\|/  ", " /  _\\|/_  \\   --O-- ", "     /|\\  __\\|/__ /|\\", "      |     /|\\      ", "  ....|......|..~~~~ ", " .....|......|.~~~~~ ", "          aloha state"], "keys": ["  FFf f fFF     sss  ", " f  ffFff  f   sssss ", "     FtF  FFfFfFF sss", "      t     FtF      ", "  dddddddddddddbbBBb ", " dddddtddddddtdbbBBB ", "          KKKKK KKKKK"]}};
-const ART_PAL = {"s": [45, 85, 68], "m": [235, 18, 62], "w": [210, 40, 94], "g": [44, 60, 52], "f": [140, 60, 58], "F": [150, 55, 44], "t": [28, 45, 50], "b": [195, 70, 62], "B": [205, 60, 48], "r": [350, 70, 66], "o": [30, 80, 66], "y": [52, 80, 70], "n": [44, 60, 52], "k": [225, 12, 55], "K": [225, 10, 75], "G": [130, 75, 60], "A": [40, 90, 62], "c": [185, 70, 66], "p": [275, 50, 70], "d": [30, 45, 62], "D": [20, 40, 48], "h": [210, 20, 82]};
+const EMBLEMS = {
+  mountains: {
+    rows: [
+      "                  /\\        ",
+      "   \\ | /     /\\  /^^\\       ",
+      "  -- O --   /^^\\/    \\  /\\  ",
+      "   / | \\   /    \\     \\/^^\\ ",
+      "  ________/______\\_____\\___\\",
+      "            olympic city usa",
+    ],
+    keys: [
+      "                  ww        ",
+      "   s s s     ww  wwww       ",
+      "  ss s ss   wwwwm    m  ww  ",
+      "   s s s   m    m     mwwww ",
+      "  gggggggggggggggggggggggggg",
+      "            KKKKKKK KKKK KKK",
+    ],
+  },
+  island: {
+    rows: [
+      "   .-~~~~-.     __ \\ | / __",
+      " .' .-~~-. '.     \\_\\|/_/  ",
+      "/ .' .--. '. \\      /|\\    ",
+      "  | |    | |         |     ",
+      "~~~~~~~~~~~~~~~~~~~~~|~~~~~",
+      "          the rainbow state",
+    ],
+    keys: [
+      "   rrrrrrrr     FF f f f FF",
+      " rr oooooo rr     fffFfff  ",
+      "r oo yyyy oo r      FtF    ",
+      "  o y    y o         t     ",
+      "bbbbBBBBbbbbBBBBbbbbbtbbbbb",
+      "          KKK KKKKKKK KKKKK",
+    ],
+  },
+  redrocks: {
+    rows: [
+      "        /\\          ",
+      "    /\\ /  \\   /\\    ",
+      "   /  \\    \\ /  \\/\\ ",
+      "  /    \\    /    \\ \\",
+      " /______\\__/______\\_",
+      "  garden of the gods",
+    ],
+    keys: [
+      "        ww          ",
+      "    rr mmmm   rr    ",
+      "   rrrr    m rrrrrr ",
+      "  rrrrrr    rrrrrrrr",
+      "grrrrrrrrggrrrrrrrrg",
+      "  KKKKKK KK KKK KKKK",
+    ],
+  },
+  pikespeak: {
+    rows: [
+      "         /\\         ",
+      "        /ww\\        ",
+      "     /\\/wwww\\  /\\   ",
+      "    /  \\  ww \\/  \\  ",
+      " __/    \\     \\   \\_",
+      "   pikes peak 14,115",
+    ],
+    keys: [
+      "         ww         ",
+      "        wwww        ",
+      "     mmwwwwww  mm   ",
+      "    mmmm  ww mmmmm  ",
+      " ggmmmmmm     mmmmgg",
+      "   KKKKK KKKK KKKKKK",
+    ],
+  },
+  vegas: {
+    rows: [
+      "  .-*-*-*-*-*-*-. ",
+      " *   welcome to  *",
+      " *   LAS VEGAS   *",
+      "  '-*-*-*-*-*-*-' ",
+      "        ||        ",
+    ],
+    keys: [
+      "  yyAyAyAyAyAyAyy ",
+      " A   ccccccc cc  A",
+      " A   ppp ppppp   A",
+      "  yyAyAyAyAyAyAyy ",
+      "        kk        ",
+    ],
+  },
+  denver: {
+    rows: [
+      "  /\\    /\\     |    ",
+      " /  \\  /  \\/\\ _|_   ",
+      "/    \\/   _  \\| | _ ",
+      "    _|_  | |  | || |",
+      " __|:::|_|:|__|_||_|",
+      "      mile high city",
+    ],
+    keys: [
+      "  ww    ww     K    ",
+      " mmmm  mmmmmm KKK   ",
+      "mmmmmmm   k  mkKk k ",
+      "    kKk  kKk  kKkkKk",
+      " kkkKKKkkkKkkkkkkkkk",
+      "      KKKK KKKK KKKK",
+    ],
+  },
+  beach: {
+    rows: [
+      "  __\\ | /__     \\|/  ",
+      " /  _\\|/_  \\   --O-- ",
+      "     /|\\  __\\|/__ /|\\",
+      "      |     /|\\      ",
+      "  ....|......|..~~~~ ",
+      " .....|......|.~~~~~ ",
+      "          aloha state",
+    ],
+    keys: [
+      "  FFf f fFF     sss  ",
+      " f  ffFff  f   sssss ",
+      "     FtF  FFfFfFF sss",
+      "      t     FtF      ",
+      "  dddddddddddddbbBBb ",
+      " dddddtddddddtdbbBBB ",
+      "          KKKKK KKKKK",
+    ],
+  },
+};
+const ART_PAL = {
+  s: [45, 85, 68],
+  m: [235, 18, 62],
+  w: [210, 40, 94],
+  g: [44, 60, 52],
+  f: [140, 60, 58],
+  F: [150, 55, 44],
+  t: [28, 45, 50],
+  b: [195, 70, 62],
+  B: [205, 60, 48],
+  r: [350, 70, 66],
+  o: [30, 80, 66],
+  y: [52, 80, 70],
+  n: [44, 60, 52],
+  k: [225, 12, 55],
+  K: [225, 10, 75],
+  G: [130, 75, 60],
+  A: [40, 90, 62],
+  c: [185, 70, 66],
+  p: [275, 50, 70],
+  d: [30, 45, 62],
+  D: [20, 40, 48],
+  h: [210, 20, 82],
+};
 const ART_KEYS = Object.keys(ART_PAL);
 function emitArt(row, col, art) {
   for (let r = 0; r < art.rows.length; r++) {
-    const line = art.rows[r], keys = art.keys[r];
+    const line = art.rows[r],
+      keys = art.keys[r];
     let i = 0;
     while (i < line.length) {
-      if (line[i] === " ") { i++; continue; }
+      if (line[i] === " ") {
+        i++;
+        continue;
+      }
       const k = keys[i];
       let j = i + 1;
       while (j < line.length && line[j] !== " " && keys[j] === k) j++;
-      emit(row + r, col + i, line.slice(i, j), ST_ART, -1, ART_KEYS.indexOf(k) + 1);
+      emit(
+        row + r,
+        col + i,
+        line.slice(i, j),
+        ST_ART,
+        -1,
+        ART_KEYS.indexOf(k) + 1,
+      );
       i = j;
     }
   }
@@ -510,7 +671,12 @@ function heading(row, id, label) {
 function leaderAt(row, col, width, left, right, stL, stR) {
   if (left.length + right.length + 4 <= width) {
     emit(row, col, left, stL);
-    emit(row, col + left.length + 1, ".".repeat(width - left.length - right.length - 2), ST_RAIL);
+    emit(
+      row,
+      col + left.length + 1,
+      ".".repeat(width - left.length - right.length - 2),
+      ST_RAIL,
+    );
     emit(row, col + width - right.length, right, stR);
     return row + 1;
   }
@@ -555,13 +721,15 @@ function buildDoc() {
   if (bannerWidth(hb.name) <= stageCols - 4) nameLines = [hb.name];
   else nameLines = hb.nameWords;
   const bannerH = nameLines.length * 8 - 1;
-  let globeR = Math.max(
-    8,
-    Math.min(stageCols * 0.27, (heroRows * 0.24) / AR),
-  );
-  const whoami = CONTENT.whoami ? wrap(CONTENT.whoami, Math.min(contentW, 70)) : [];
+  let globeR = Math.max(8, Math.min(stageCols * 0.27, (heroRows * 0.24) / AR));
+  const whoami = CONTENT.whoami
+    ? wrap(CONTENT.whoami, Math.min(contentW, 70))
+    : [];
   const textBlock =
-    bannerH + 7 + (CONTENT.links.length ? 7 : 0) + (whoami.length ? whoami.length + 2 : 0);
+    bannerH +
+    7 +
+    (CONTENT.links.length ? 7 : 0) +
+    (whoami.length ? whoami.length + 2 : 0);
   const bottomFree = heroRows - textBlock - 3;
   const fitR = ((bottomFree - NAVROWS - 3) / (2 * AR)) * 1.2;
   if (fitR < globeR) globeR = Math.max(6, fitR);
@@ -606,9 +774,19 @@ function buildDoc() {
   r += tl.length + 1;
   HERO.whoami = [];
   if (whoami.length) {
-    const wcol = Math.round(cxs - Math.max.apply(null, whoami.map(function (l) { return l.length; })) / 2);
+    const wcol = Math.round(
+      cxs -
+        Math.max.apply(
+          null,
+          whoami.map(function (l) {
+            return l.length;
+          }),
+        ) /
+          2,
+    );
     HERO.whoami.push({ row: r, col: wcol, s: "$ whoami", prompt: true });
-    for (let i = 0; i < whoami.length; i++) HERO.whoami.push({ row: r + 1 + i, col: wcol, s: whoami[i] });
+    for (let i = 0; i < whoami.length; i++)
+      HERO.whoami.push({ row: r + 1 + i, col: wcol, s: whoami[i] });
     r += whoami.length + 2;
   }
   HERO.icons = [];
@@ -619,9 +797,21 @@ function buildDoc() {
     for (let i = 0; i < CONTENT.links.length; i++) {
       const L = CONTENT.links[i];
       const kind = ICON_ART[L.icon] ? L.icon : "link";
-      const ic = { row: r, col: ix, art: ICON_ART[kind], hue: ICON_HUE[kind], url: L.url, label: L.label };
+      const ic = {
+        row: r,
+        col: ix,
+        art: ICON_ART[kind],
+        hue: ICON_HUE[kind],
+        url: L.url,
+        label: L.label,
+      };
       for (let k = 0; k < 5; k++)
-        region(r + k, ix, 9, "link", { href: L.url, label: L.label, external: true, icon: i });
+        region(r + k, ix, 9, "link", {
+          href: L.url,
+          label: L.label,
+          external: true,
+          icon: i,
+        });
       HERO.icons.push(ic);
       ix += 9 + gap;
     }
@@ -665,9 +855,15 @@ function buildDoc() {
         if (wide) {
           emit(row, c0 + meta - E.dates.length, E.dates, ST_DATE);
           const pl = wrap(E.place, meta);
-          for (let q = 0; q < pl.length; q++) emit(row + 1 + q, c0 + meta - pl[q].length, pl[q], ST_DIM);
+          for (let q = 0; q < pl.length; q++)
+            emit(row + 1 + q, c0 + meta - pl[q].length, pl[q], ST_DIM);
           const scene = EMBLEMS[E.art];
-          if (scene && scene.rows[0].length <= meta) artEnd = emitArt(row + pl.length + 2, c0 + meta - scene.rows[0].length, scene);
+          if (scene && scene.rows[0].length <= meta)
+            artEnd = emitArt(
+              row + pl.length + 2,
+              c0 + meta - scene.rows[0].length,
+              scene,
+            );
           emit(row++, x, E.role, ST_ROLE);
           row = paragraph(row, x, w, E.org, ST_ORG);
         } else if (E.role.length + E.dates.length + 3 <= w) {
@@ -678,7 +874,8 @@ function buildDoc() {
           emit(row++, x, E.role, ST_ROLE);
           emit(row++, x, E.dates, ST_DATE);
         }
-        if (!wide) row = paragraph(row, x, w, E.org + "  -  " + E.place, ST_ORG);
+        if (!wide)
+          row = paragraph(row, x, w, E.org + "  -  " + E.place, ST_ORG);
         row++;
         for (let p = 0; p < E.points.length; p++) {
           const ls = wrap(E.points[p], w - 2);
@@ -741,9 +938,13 @@ function buildDoc() {
         const E = CONTENT.education[k];
         const art = EMBLEMS[E.emblem];
         if (art) {
-          const aw = Math.max(EMBLEMS.mountains.rows[0].length, EMBLEMS.island.rows[0].length);
+          const aw = Math.max(
+            EMBLEMS.mountains.rows[0].length,
+            EMBLEMS.island.rows[0].length,
+          );
           if (contentW >= aw + 36) {
-            const tc = c0 + aw + 4, tw = contentW - aw - 4;
+            const tc = c0 + aw + 4,
+              tw = contentW - aw - 4;
             const end = emitArt(row, c0, art);
             let tr = row + 1;
             tr = leaderAt(tr, tc, tw, E.degree, E.dates, ST_ROLE, ST_DATE);
@@ -766,17 +967,33 @@ function buildDoc() {
       const inner = w - 4;
       for (let k0 = 0; k0 < CONTENT.projects.length; k0 += pcols) {
         const group = CONTENT.projects.slice(k0, k0 + pcols);
-        const texts = group.map(function (P) { return wrap(P.text, inner); });
-        const body = Math.max.apply(null, texts.map(function (t, i) { return t.length + 2 + (group[i].href ? 2 : 0); }));
+        const texts = group.map(function (P) {
+          return wrap(P.text, inner);
+        });
+        const body = Math.max.apply(
+          null,
+          texts.map(function (t, i) {
+            return t.length + 2 + (group[i].href ? 2 : 0);
+          }),
+        );
         for (let ci = 0; ci < group.length; ci++) {
           const P = group[ci];
           const bx = c0 + ci * (w + pgap);
           const r = row + 1;
           const top = "+-- " + P.name + " ";
-          emit(row, bx, top + "-".repeat(Math.max(0, w - top.length - 1)) + "+", ST_BORDER);
+          emit(
+            row,
+            bx,
+            top + "-".repeat(Math.max(0, w - top.length - 1)) + "+",
+            ST_BORDER,
+          );
           emit(row, bx + 4, P.name, ST_ROLE);
-          const lines = [{ s: P.stack, st: ST_ORG }, { s: "", st: ST_BODY }];
-          for (let q = 0; q < texts[ci].length; q++) lines.push({ s: texts[ci][q], st: ST_BODY });
+          const lines = [
+            { s: P.stack, st: ST_ORG },
+            { s: "", st: ST_BODY },
+          ];
+          for (let q = 0; q < texts[ci].length; q++)
+            lines.push({ s: texts[ci][q], st: ST_BODY });
           for (let q = 0; q < body; q++) {
             emit(r + q, bx, "|", ST_BORDER);
             emit(r + q, bx + w - 1, "|", ST_BORDER);
@@ -785,7 +1002,11 @@ function buildDoc() {
           if (P.href) {
             const lab = "[ open -> ]";
             const lr = r + body - 1;
-            const reg = region(lr, bx + 2, lab.length, "link", { href: P.href, label: P.name, external: false });
+            const reg = region(lr, bx + 2, lab.length, "link", {
+              href: P.href,
+              label: P.name,
+              external: false,
+            });
             emit(lr, bx + 2, lab, ST_LINK, reg);
           }
           emit(r + body, bx, "+" + "-".repeat(w - 2) + "+", ST_BORDER);
@@ -807,10 +1028,22 @@ function buildDoc() {
       if (stack.length) {
         emit(row, c0, "-".repeat(Math.min(contentW, 48)), ST_RAIL);
         row += 2;
-        const lw = Math.max.apply(null, stack.map(function (x) { return x.label.length; })) + 3;
+        const lw =
+          Math.max.apply(
+            null,
+            stack.map(function (x) {
+              return x.label.length;
+            }),
+          ) + 3;
         for (let i = 0; i < stack.length; i++) {
           emit(row, c0, stack[i].label.toLowerCase(), ST_DIM);
-          row = paragraph(row, c0 + lw, contentW - lw, stack[i].items.join("  /  "), ST_BODY);
+          row = paragraph(
+            row,
+            c0 + lw,
+            contentW - lw,
+            stack[i].items.join("  /  "),
+            ST_BODY,
+          );
         }
         row++;
       }
@@ -1048,7 +1281,8 @@ cv.addEventListener(
 window.addEventListener("keydown", function (ev) {
   if (document.documentElement.className !== "js") return;
   const tag = ev.target && ev.target.tagName;
-  if (tag === "A" || tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON") return;
+  if (tag === "A" || tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON")
+    return;
   const page = Math.max(4, rows - NAVROWS - 3);
   const k = ev.key;
   let used = true;
@@ -1060,7 +1294,11 @@ window.addEventListener("keydown", function (ev) {
   else if (k === "Home" || k === "g") scrollTarget = 0;
   else if (k === "End" || k === "G") scrollTarget = maxScroll();
   else if (k === "Escape") menuOpen = false;
-  else if ((k === "ArrowRight" || k === "ArrowLeft") && SKILLS && activeSection() === SKILLS.sec)
+  else if (
+    (k === "ArrowRight" || k === "ArrowLeft") &&
+    SKILLS &&
+    activeSection() === SKILLS.sec
+  )
     setSkill(skillSel + (k === "ArrowRight" ? 1 : -1), true);
   else used = false;
   if (used) {
@@ -1636,7 +1874,13 @@ function drawBanner(B, introT, revealStart, gold) {
         put(x + 1.5, sy + 1.5, C_DOT, hslk(260, 30, 28), B.clear ? 59 : 15);
         const L = (gold ? 84 : B.clear ? 86 : 80) - r * 2.5;
         const ch = h32(x, r, Math.floor(introT * 2)) < 0.06 ? C_AT : C_HASH;
-        put(x + 0.5, sy + 0.5, ch, hslk(44, gold ? 66 : B.clear ? 62 : 50, L), B.clear ? 60 : 20);
+        put(
+          x + 0.5,
+          sy + 0.5,
+          ch,
+          hslk(44, gold ? 66 : B.clear ? 62 : 50, L),
+          B.clear ? 60 : 20,
+        );
       }
     }
   }
@@ -1654,7 +1898,13 @@ function drawTextAt(row, col, s, k, z, typeT, t) {
     else if (z >= 60) put(col + i + 0.5, sy + 0.5, 32, 0, z);
   }
   if (!REDUCED && n < s.length && n >= 0 && t > typeT)
-    put(col + n + 0.5, sy + 0.5, C_HASH, hslk(195, 60, 75), z >= 60 ? z + 1 : 21);
+    put(
+      col + n + 0.5,
+      sy + 0.5,
+      C_HASH,
+      hslk(195, 60, 75),
+      z >= 60 ? z + 1 : 21,
+    );
 }
 
 function styleKey(st, hue, hot) {
@@ -1810,7 +2060,15 @@ function drawHero(t, introT) {
   }
   for (let i = 0; i < HERO.whoami.length; i++) {
     const W = HERO.whoami[i];
-    drawTextAt(W.row, W.col, W.s, W.prompt ? hslk(150, 55, 66) : hslk(44, 50, 84), 60, 2.3 + i * 0.3, introT);
+    drawTextAt(
+      W.row,
+      W.col,
+      W.s,
+      W.prompt ? hslk(150, 55, 66) : hslk(44, 50, 84),
+      60,
+      2.3 + i * 0.3,
+      introT,
+    );
   }
   const iconT = 2.35 + (HERO.whoami.length ? 0.9 : 0);
   if (HERO.icons.length && (REDUCED || introT > iconT)) {
@@ -1826,15 +2084,33 @@ function drawHero(t, introT) {
         for (let c = 0; c < line.length; c++) {
           const ch = line.charCodeAt(c);
           if (ch === 32) continue;
-          const edge = r === 0 || r === ic.art.length - 1 || c === 0 || c === line.length - 1;
+          const edge =
+            r === 0 ||
+            r === ic.art.length - 1 ||
+            c === 0 ||
+            c === line.length - 1;
           const L = edge ? (hot ? 78 : 52) : hot ? 94 : 80;
-          put(ic.col + c + 0.5, sy + 0.5, ch, hslk(ic.hue, edge ? 45 : 65, L, fade), 21);
+          put(
+            ic.col + c + 0.5,
+            sy + 0.5,
+            ch,
+            hslk(ic.hue, edge ? 45 : 65, L, fade),
+            21,
+          );
         }
       }
       if (hot) {
         addHalo(ic.col + 4.5, ic.row + 2.5 - scrollRow, 6, ic.hue, 60, 82, 0.5);
         const cap = hostOf(ic.url);
-        drawTextAt(HERO.iconCaption, Math.round(cxs - cap.length / 2), cap, hslk(ic.hue, 40, 74), 20, -1, introT);
+        drawTextAt(
+          HERO.iconCaption,
+          Math.round(cxs - cap.length / 2),
+          cap,
+          hslk(ic.hue, 40, 74),
+          20,
+          -1,
+          introT,
+        );
       }
     }
   }
@@ -1872,9 +2148,15 @@ const SKILL_CYCLE = 7;
 function layoutSkillOrbit(row) {
   const groups = CONTENT.skills;
   if (!groups.length || contentW < 76) return -row;
-  const names = groups.map(function (G) { return G.group.toLowerCase(); });
+  const names = groups.map(function (G) {
+    return G.group.toLowerCase();
+  });
   const gap = 4;
-  const total = names.reduce(function (a, n) { return a + n.length + 2; }, 0) + gap * (names.length - 1);
+  const total =
+    names.reduce(function (a, n) {
+      return a + n.length + 2;
+    }, 0) +
+    gap * (names.length - 1);
   if (total > contentW) return -row;
   const tabs = [];
   let x = c0 + Math.floor((contentW - total) / 2);
@@ -1889,8 +2171,21 @@ function layoutSkillOrbit(row) {
   const rx = Math.min(48, Math.floor(contentW / 2) - 14);
   const cy = row + ry;
   const hint = "<- ->  or click a system to switch";
-  emit(cy + ry + 2, c0 + Math.floor((contentW - hint.length) / 2), hint, ST_RAIL);
-  SKILLS = { sec: curSec, tabs: tabs, row: tabs.length ? row - 3 : row, cx: c0 + contentW / 2, cy: cy, rx: rx, ry: ry };
+  emit(
+    cy + ry + 2,
+    c0 + Math.floor((contentW - hint.length) / 2),
+    hint,
+    ST_RAIL,
+  );
+  SKILLS = {
+    sec: curSec,
+    tabs: tabs,
+    row: tabs.length ? row - 3 : row,
+    cx: c0 + contentW / 2,
+    cy: cy,
+    rx: rx,
+    ry: ry,
+  };
   return cy + ry + 4;
 }
 
@@ -1909,7 +2204,12 @@ function drawSkills(t) {
   const S = SECT[SKILLS.sec];
   if (!S || S.revealT < 0 || t < S.revealT + 0.5) return;
   const now = performance.now() / 1000;
-  if (!REDUCED && now - skillT0 > SKILL_CYCLE && now - skillTouched > 20 && activeSection() === SKILLS.sec)
+  if (
+    !REDUCED &&
+    now - skillT0 > SKILL_CYCLE &&
+    now - skillTouched > 20 &&
+    activeSection() === SKILLS.sec
+  )
     setSkill(skillSel + 1, false);
   const groups = CONTENT.skills;
   const G = groups[skillSel];
@@ -1927,17 +2227,32 @@ function drawSkills(t) {
     put(T.col + 0.5, ty + 0.5, 91, hslk(hue, 60, 78), 12);
     put(T.col + T.len + 1.5, ty + 0.5, 93, hslk(hue, 60, 78), 12);
     for (let i = 0; i < name.length; i++)
-      put(T.col + 1 + i + 0.5, ty + 0.5, name.charCodeAt(i), hslk(hue, 55, 90), 12);
+      put(
+        T.col + 1 + i + 0.5,
+        ty + 0.5,
+        name.charCodeAt(i),
+        hslk(hue, 55, 90),
+        12,
+      );
     for (let g = 0; g < SKILLS.tabs.length; g++) {
       if (g === skillSel) continue;
       const U = SKILLS.tabs[g];
-      put(U.col + 1 + U.len / 2, ty + 1.5, C_DOT, hslk(rampHue(g / groups.length), 30, 40), 11);
+      put(
+        U.col + 1 + U.len / 2,
+        ty + 1.5,
+        C_DOT,
+        hslk(rampHue(g / groups.length), 30, 40),
+        11,
+      );
     }
   }
 
   const age = REDUCED ? 99 : now - skillT0;
   const spin = REDUCED ? 0 : t * 0.07;
-  const cx = SKILLS.cx, cy = SKILLS.cy, rx = SKILLS.rx, ry = SKILLS.ry;
+  const cx = SKILLS.cx,
+    cy = SKILLS.cy,
+    rx = SKILLS.rx,
+    ry = SKILLS.ry;
 
   /* orbit ring */
   const ringN = Math.round(rx * 2.2);
@@ -1946,7 +2261,13 @@ function drawSkills(t) {
     const sy = vis(Math.round(cy + Math.sin(a) * ry));
     if (sy < 0) continue;
     const front = Math.sin(a) > 0;
-    put(cx + Math.cos(a) * rx, sy + 0.5, C_DOT, hslk(hue, 30, front ? 46 : 30), 9);
+    put(
+      cx + Math.cos(a) * rx,
+      sy + 0.5,
+      C_DOT,
+      hslk(hue, 30, front ? 46 : 30),
+      9,
+    );
   }
 
   /* the star: group name with a pulsing corona */
@@ -1956,20 +2277,39 @@ function drawSkills(t) {
     const pulse = REDUCED ? 1 : 0.85 + 0.15 * Math.sin(t * 2.4);
     const x0 = Math.round(cx - name.length / 2);
     for (let i = 0; i < name.length; i++)
-      put(x0 + i + 0.5, csy + 0.5, name.charCodeAt(i), hslk(44, 70, 86 * pulse + 8), 14);
+      put(
+        x0 + i + 0.5,
+        csy + 0.5,
+        name.charCodeAt(i),
+        hslk(44, 70, 86 * pulse + 8),
+        14,
+      );
     addHalo(cx, csy + 0.5, 5 + name.length * 0.4, 44, 70, 80, 0.55 * pulse);
     const cr = name.length / 2 + 3;
     for (let i = 0; i < 18; i++) {
       const a = (i / 18) * Math.PI * 2 + spin * 3;
       const yy = vis(Math.round(cy + Math.sin(a) * 1.6));
       if (yy < 0 || yy === csy) continue;
-      put(cx + Math.cos(a) * cr, yy + 0.5, i % 3 ? C_DOT : C_STAR, hslk(44, 60, 60 + 20 * pulse), 13);
+      put(
+        cx + Math.cos(a) * cr,
+        yy + 0.5,
+        i % 3 ? C_DOT : C_STAR,
+        hslk(44, 60, 60 + 20 * pulse),
+        13,
+      );
     }
     const sub = G.items.length + " in orbit";
     const sy2 = vis(cy + 3);
     if (sy2 >= 0)
       for (let i = 0; i < sub.length; i++)
-        if (sub.charCodeAt(i) !== 32) put(Math.round(cx - sub.length / 2) + i + 0.5, sy2 + 0.5, sub.charCodeAt(i), hslk(225, 14, 50), 13);
+        if (sub.charCodeAt(i) !== 32)
+          put(
+            Math.round(cx - sub.length / 2) + i + 0.5,
+            sy2 + 0.5,
+            sub.charCodeAt(i),
+            hslk(225, 14, 50),
+            13,
+          );
   }
 
   /* planets: each skill launches out from the star, then orbits */
@@ -1992,7 +2332,14 @@ function drawSkills(t) {
     const lx = right ? Math.floor(px) + 2 : Math.floor(px) - 1 - label.length;
     for (let c = 0; c < label.length; c++) {
       const ch = label.charCodeAt(c);
-      if (ch !== 32) put(lx + c + 0.5, sy + 0.5, ch, hslk(hue, front ? 50 : 30, f < 1 ? L * f + 20 : L), 15);
+      if (ch !== 32)
+        put(
+          lx + c + 0.5,
+          sy + 0.5,
+          ch,
+          hslk(hue, front ? 50 : 30, f < 1 ? L * f + 20 : L),
+          15,
+        );
     }
   }
 }
@@ -2031,19 +2378,27 @@ const STATUS_TEXT = {
   invalid: ["that didn't go through - check your name, email and message.", 20],
   local: ["please add your name, a valid email and a message.", 20],
   limited: ["too many messages right now - please try again later.", 30],
-  offline: ["the form is offline right now - reach me through the links up top.", 30],
+  offline: [
+    "the form is offline right now - reach me through the links up top.",
+    30,
+  ],
   error: ["something went wrong sending that - please try again later.", 20],
-  file: ["the form works when the site is served (make run), not from a file.", 30],
+  file: [
+    "the form works when the site is served (make run), not from a file.",
+    30,
+  ],
 };
 function setContactStatus(s) {
   contactStatus = STATUS_TEXT[s] ? s : "";
-  if (CF.status) CF.status.textContent = contactStatus ? STATUS_TEXT[contactStatus][0] : "";
+  if (CF.status)
+    CF.status.textContent = contactStatus ? STATUS_TEXT[contactStatus][0] : "";
 }
 (function readContactResult() {
   const m = /[?&]contact=([a-z]+)/.exec(location.search);
   if (!m) return;
   setContactStatus(m[1]);
-  if (history.replaceState) history.replaceState(null, "", location.pathname + "#contact");
+  if (history.replaceState)
+    history.replaceState(null, "", location.pathname + "#contact");
 })();
 
 function layoutContact(row) {
@@ -2065,7 +2420,16 @@ function layoutContact(row) {
       emit(row + 1 + k, c0 + w - 1, "|", ST_BORDER);
     }
     emit(row + 1 + d.h, c0, "+" + "-".repeat(w - 2) + "+", ST_BORDER);
-    fields.push({ el: d.el, ph: d.ph, row: row + 1, col: c0 + 2, w: inner, h: d.h, top: row, bw: w });
+    fields.push({
+      el: d.el,
+      ph: d.ph,
+      row: row + 1,
+      col: c0 + 2,
+      w: inner,
+      h: d.h,
+      top: row,
+      bw: w,
+    });
     row += d.h + 3;
   }
   const send = { row: row, col: c0 };
@@ -2096,7 +2460,10 @@ function wrapLines(v, w) {
     }
     if (nl < 0) break;
     i = nl + 1;
-    if (i === n) { out.push({ s: n, e: n }); break; }
+    if (i === n) {
+      out.push({ s: n, e: n });
+      break;
+    }
   }
   if (!out.length) out.push({ s: 0, e: 0 });
   return out;
@@ -2104,7 +2471,8 @@ function wrapLines(v, w) {
 
 let measureCtx = null;
 function fieldFont() {
-  if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d");
+  if (!measureCtx)
+    measureCtx = document.createElement("canvas").getContext("2d");
   const fs = Math.max(16, 0.95 * CH);
   measureCtx.font = fs + 'px Menlo, Consolas, "DejaVu Sans Mono", monospace';
   const adv = measureCtx.measureText("M").width;
@@ -2158,7 +2526,8 @@ function drawContact(t) {
     const focused = active === el;
     if (focused) {
       const kb = hslk(195, 60, 70);
-      const top = F.top - scrollRow, bot = F.row + F.h - scrollRow;
+      const top = F.top - scrollRow,
+        bot = F.row + F.h - scrollRow;
       for (let x = 0; x < F.bw; x++) {
         const c = x === 0 || x === F.bw - 1 ? C_PLUS : C_DASH;
         if (top >= NAVROWS) put(c0 + x + 0.5, top + 0.5, c, kb, 12);
@@ -2172,11 +2541,21 @@ function drawContact(t) {
       }
     }
     const v = el.value || "";
-    const caret = typeof el.selectionStart === "number" ? el.selectionStart : v.length;
-    const selA = typeof el.selectionStart === "number" ? Math.min(el.selectionStart, el.selectionEnd) : 0;
-    const selB = typeof el.selectionEnd === "number" ? Math.max(el.selectionStart, el.selectionEnd) : 0;
-    const kText = hslk(220, 20, 90), kSel = hslk(44, 80, 80), kPh = hslk(225, 12, 46);
-    let lines, top = 0;
+    const caret =
+      typeof el.selectionStart === "number" ? el.selectionStart : v.length;
+    const selA =
+      typeof el.selectionStart === "number"
+        ? Math.min(el.selectionStart, el.selectionEnd)
+        : 0;
+    const selB =
+      typeof el.selectionEnd === "number"
+        ? Math.max(el.selectionStart, el.selectionEnd)
+        : 0;
+    const kText = hslk(220, 20, 90),
+      kSel = hslk(44, 80, 80),
+      kPh = hslk(225, 12, 46);
+    let lines,
+      top = 0;
     if (F.h === 1) {
       const off = Math.max(0, caret - (F.w - 1));
       lines = [{ s: off, e: Math.min(v.length, off + F.w) }];
@@ -2184,7 +2563,10 @@ function drawContact(t) {
       lines = wrapLines(v, F.w);
       let cl = lines.length - 1;
       for (let L = 0; L < lines.length; L++) {
-        if (caret >= lines[L].s && caret <= lines[L].e) { cl = L; if (caret < lines[L].e || L === lines.length - 1) break; }
+        if (caret >= lines[L].s && caret <= lines[L].e) {
+          cl = L;
+          if (caret < lines[L].e || L === lines.length - 1) break;
+        }
       }
       top = Math.max(0, cl - F.h + 1);
     }
@@ -2192,7 +2574,8 @@ function drawContact(t) {
       drawTextAt(F.row, F.col, F.ph, kPh, 11, -1, t);
       continue;
     }
-    let caretX = -1, caretY = -1;
+    let caretX = -1,
+      caretY = -1;
     for (let L = top; L < Math.min(lines.length, top + F.h); L++) {
       const y = F.row + (L - top) - scrollRow;
       const ln = lines[L];
@@ -2202,7 +2585,13 @@ function drawContact(t) {
           if (c === 10) continue;
           if (c > 126 || c < 32) c = 63;
           if (c === 32 && !(p >= selA && p < selB)) continue;
-          put(F.col + (p - ln.s) + 0.5, y + 0.5, c === 32 ? C_UNDER : c, p >= selA && p < selB ? kSel : kText, 13);
+          put(
+            F.col + (p - ln.s) + 0.5,
+            y + 0.5,
+            c === 32 ? C_UNDER : c,
+            p >= selA && p < selB ? kSel : kText,
+            13,
+          );
         }
       }
       if (caret >= ln.s && caret <= ln.e && caretX < 0) {
@@ -2210,8 +2599,20 @@ function drawContact(t) {
         caretY = y;
       }
     }
-    if (focused && caretX >= 0 && caretY >= NAVROWS && caretY < rows && Math.floor(t * 2.2) % 2 === 0) {
-      put(Math.min(caretX, F.col + F.w - 1) + 0.5, caretY + 0.5, C_UNDER, hslk(195, 70, 80), 14);
+    if (
+      focused &&
+      caretX >= 0 &&
+      caretY >= NAVROWS &&
+      caretY < rows &&
+      Math.floor(t * 2.2) % 2 === 0
+    ) {
+      put(
+        Math.min(caretX, F.col + F.w - 1) + 0.5,
+        caretY + 0.5,
+        C_UNDER,
+        hslk(195, 70, 80),
+        14,
+      );
     }
   }
   const sy = CONTACT.send.row - scrollRow;
@@ -2228,13 +2629,24 @@ function drawContact(t) {
   if (contactStatus) {
     const st = STATUS_TEXT[contactStatus];
     const ls = wrap(st[0], contentW);
-    for (let i = 0; i < ls.length; i++) drawTextAt(CONTACT.status.row + i, CONTACT.status.col, ls[i], hslk(st[1], 60, 72), 12, -1, t);
+    for (let i = 0; i < ls.length; i++)
+      drawTextAt(
+        CONTACT.status.row + i,
+        CONTACT.status.col,
+        ls[i],
+        hslk(st[1], 60, 72),
+        12,
+        -1,
+        t,
+      );
   }
 }
 
 if (CF.form) {
   CF.form.addEventListener("submit", function (ev) {
-    const okEmail = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(CF.email.value.trim());
+    const okEmail = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(
+      CF.email.value.trim(),
+    );
     if (!CF.name.value.trim() || !okEmail || !CF.msg.value.trim()) {
       ev.preventDefault();
       setContactStatus("local");
@@ -2252,20 +2664,36 @@ if (CF.form) {
     sfx("click", 4);
   });
   CF.form.addEventListener("input", function () {
-    if (contactStatus === "local" || contactStatus === "invalid" || contactStatus === "file") setContactStatus("");
+    if (
+      contactStatus === "local" ||
+      contactStatus === "invalid" ||
+      contactStatus === "file"
+    )
+      setContactStatus("");
   });
-  const toContact = function () { scrollToSection("contact"); };
+  const toContact = function () {
+    scrollToSection("contact");
+  };
   [CF.name, CF.email, CF.msg, CF.send].forEach(function (el) {
     if (!el) return;
     el.addEventListener("focus", function () {
-      const F = CONTACT && CONTACT.fields.filter(function (f) { return f.el === el; })[0];
+      const F =
+        CONTACT &&
+        CONTACT.fields.filter(function (f) {
+          return f.el === el;
+        })[0];
       const r = F ? F.row : CONTACT ? CONTACT.send.row : 0;
       if (r - scrollRow < NAVROWS + 1 || r - scrollRow > rows - 3) toContact();
     });
   });
   if (CF.send) {
-    CF.send.addEventListener("mouseenter", function () { sendHover = true; sfx("hover", 7); });
-    CF.send.addEventListener("mouseleave", function () { sendHover = false; });
+    CF.send.addEventListener("mouseenter", function () {
+      sendHover = true;
+      sfx("hover", 7);
+    });
+    CF.send.addEventListener("mouseleave", function () {
+      sendHover = false;
+    });
   }
 }
 
